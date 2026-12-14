@@ -11,9 +11,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install && npm run build
       - run: |
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install -g pnpm
+          pnpm install
+          pnpm build -- --base=./
+          pnpm add -w @capacitor/core @capacitor/cli @capacitor/android
           npx cap init "BD2 L2D Viewer" "com.custom.bd2viewer" --web-dir dist
           npx cap add android
           npx cap sync
